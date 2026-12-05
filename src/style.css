@@ -5,7 +5,11 @@
   --line: #dddad3;
   --accent: #2f5d50;
   --font: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --badge-clear: 0px;
 }
+
+/* Room for Netlify's badge in the bottom-right corner (see src/ui/badge.ts). */
+html.nl-badge { --badge-clear: 60px; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -15,7 +19,7 @@ a { color: inherit; text-underline-offset: 2px; }
 
 /* ---------- intro ---------- */
 
-.intro { min-height: 100dvh; display: grid; align-items: center; padding: max(32px, env(safe-area-inset-top)) 24px 40px; }
+.intro { min-height: 100dvh; display: grid; align-items: center; padding: max(32px, env(safe-area-inset-top)) 24px calc(40px + var(--badge-clear)); }
 .intro-inner { max-width: 560px; margin: 0 auto; }
 .kicker { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
 h1 { margin: 0; font-size: clamp(42px, 9vw, 64px); line-height: 0.98; font-weight: 650; letter-spacing: -0.035em; }
@@ -63,7 +67,7 @@ h1 { margin: 0; font-size: clamp(42px, 9vw, 64px); line-height: 0.98; font-weigh
 
 .tray {
   position: absolute; left: 0; right: 0; bottom: 0;
-  padding: 12px 0 max(14px, env(safe-area-inset-bottom));
+  padding: 12px 0 calc(max(14px, env(safe-area-inset-bottom)) + var(--badge-clear));
   background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.35) 70%, transparent);
 }
 
@@ -101,11 +105,11 @@ h1 { margin: 0; font-size: clamp(42px, 9vw, 64px); line-height: 0.98; font-weigh
 
 .photo { position: fixed; inset: 0; background: #0d0d0d; display: grid; grid-template-rows: 1fr auto; }
 .photo img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-.photo-actions { display: flex; justify-content: center; gap: 10px; padding: 14px 16px max(16px, env(safe-area-inset-bottom)); }
+.photo-actions { display: flex; justify-content: center; gap: 10px; padding: 14px 16px calc(max(16px, env(safe-area-inset-bottom)) + var(--badge-clear)); }
 .photo .button { border-color: #fff; color: #fff; }
 .photo .button.primary { background: #fff; color: var(--ink); }
 .photo .button.ghost { border-color: transparent; }
 
 @media (min-width: 900px) {
-  .tray { left: 50%; right: auto; width: 720px; transform: translateX(-50%); bottom: 16px; border-radius: 16px; background: rgb(0 0 0 / 0.55); }
+  .tray { left: 50%; right: auto; width: 720px; transform: translateX(-50%); bottom: calc(16px + var(--badge-clear)); padding-bottom: 14px; border-radius: 16px; background: rgb(0 0 0 / 0.55); }
 }

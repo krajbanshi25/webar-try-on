@@ -16,7 +16,10 @@ import { FaceTracker } from "./ar/face-tracker";
 import { CATALOG, type Item } from "./frames/catalog";
 import { silhouettePath } from "./lib/outline";
 import { Wearables } from "./scene/wearables";
+import { watchNetlifyBadge } from "./ui/badge";
 import { $ } from "./ui/dom";
+
+watchNetlifyBadge();
 
 const SCREENS = ["intro", "loading", "studio", "photo", "error"] as const;
 function show(id: (typeof SCREENS)[number]) {
