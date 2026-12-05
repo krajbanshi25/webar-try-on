@@ -2,6 +2,8 @@
 
 Try on glasses and hats with your phone's front camera or a laptop webcam. Four frames and two hats, each in three finishes, fitted to your face live. Turn your head and the arms of the glasses go behind your ears; the hat brim goes round the back of your head. Take a photo and save or share it.
 
+**Live:** [webar-try-on-kr.netlify.app](https://webar-try-on-kr.netlify.app). Works on a phone or a laptop with a webcam.
+
 ![Try-On Studio](public/og.jpg)
 
 ## What it does
