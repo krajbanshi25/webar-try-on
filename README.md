@@ -4,7 +4,9 @@ Try on glasses and hats with your phone's front camera or a laptop webcam. Four 
 
 **Live:** [webar-try-on-kr.netlify.app](https://webar-try-on-kr.netlify.app). Works on a phone or a laptop with a webcam.
 
-![Try-On Studio](public/og.jpg)
+<img src="docs/demo.gif" width="260" alt="Try-On Studio on an iPhone: aviators and a straw hat fitted live to a face" />
+
+_Recorded on an iPhone 17 with the front camera._
 
 ## What it does
 
