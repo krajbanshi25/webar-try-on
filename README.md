@@ -98,7 +98,7 @@ CI on GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Known limitations
 
-- **Tested so far:** every item rendered onto two real portrait photos, with positions, scale and the hat fit right on both. The whole flow (start camera, face found, switching items, photo) also runs in phone-sized Chrome with a portrait photo standing in for the camera, and the layout was checked in Safari in the iOS Simulator. **Not yet tested here:** live tracking on a real phone, which depends on light and the device, so try a couple of phones before a demo.
+- **Tested on:** an iPhone 17 in Safari and an Android phone in Chrome, with live face tracking. Before that, every item was rendered onto two portrait photos to check position, scale and hat fit; the whole flow ran in phone-sized Chrome with a photo standing in for the camera; and the layout was checked in Safari in the iOS Simulator. Tracking depends on light, so do a quick run in the room you'll demo in.
 - Fit is based on the average face from MediaPipe's model. Very wide or narrow faces may see frames slightly off in width; the offsets are in `src/scene/wearables.ts`.
 - Lenses don't refract. They're tinted and reflective, which reads fine at phone size.
 
