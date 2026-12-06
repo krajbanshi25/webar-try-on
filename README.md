@@ -41,6 +41,7 @@ src/
   frames/     catalog.ts, glasses.ts, hats.ts, textures.ts
   scene/      wearables.ts (fitting offsets, head occluder)
   lib/        outline.ts (lens shapes, unit tested)
+  ui/         dom.ts, badge.ts (keeps controls clear of Netlify's badge)
 ```
 
 Like the other two projects, this uses MindAR's controller directly with my own small three.js wrapper, because MindAR's bundled helper doesn't build with current three.js.
@@ -85,6 +86,8 @@ npm run assets:env # re-download and resize the studio reflection map
 
 HTTPS is on by default on Netlify, which the camera needs. The config adds a `Permissions-Policy` that allows the camera for this site only.
 
+On the free plan Netlify adds a small "Powered by Netlify" badge to the bottom-right corner of every page. The page can't move or restyle it, so `src/ui/badge.ts` watches for it and moves up the controls that would sit underneath. On a paid plan you can turn the badge off under **Project configuration → General**, and the layout goes back to normal by itself.
+
 CI on GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Performance and privacy
@@ -95,7 +98,7 @@ CI on GitHub Actions runs typecheck, lint, tests and a build on every push.
 
 ## Known limitations
 
-- Checked by rendering every item onto two real portrait photos in desktop Chrome: positions, scale and the hat fit are right on both. Live camera tracking on phones depends on light and the device, so test on a couple of phones before a demo.
+- **Tested so far:** every item rendered onto two real portrait photos, with positions, scale and the hat fit right on both. The whole flow (start camera, face found, switching items, photo) also runs in phone-sized Chrome with a portrait photo standing in for the camera, and the layout was checked in Safari in the iOS Simulator. **Not yet tested here:** live tracking on a real phone, which depends on light and the device, so try a couple of phones before a demo.
 - Fit is based on the average face from MediaPipe's model. Very wide or narrow faces may see frames slightly off in width; the offsets are in `src/scene/wearables.ts`.
 - Lenses don't refract. They're tinted and reflective, which reads fine at phone size.
 
